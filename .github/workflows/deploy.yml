@@ -28,20 +28,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: pnpm/action-setup@v6
+
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-          cache: npm
+          cache: pnpm
 
-      - run: npm ci
+      - run: pnpm install --frozen-lockfile
 
       - name: Lint, Format und Typen
         if: env.FULL_CHECKS == 'true'
-        run: npm run lint && npm run format:check && npm run typecheck
+        run: pnpm lint && pnpm format:check && pnpm typecheck
 
       - name: Unit-Tests (Vitest)
         if: env.FULL_CHECKS == 'true'
-        run: npm test
+        run: pnpm test
 
       - name: Tagesdatum für den Screenshot-Cache
         id: day
@@ -56,29 +58,29 @@ jobs:
 
       - name: Chromium für Playwright
         if: env.FULL_CHECKS == 'true' || steps.screenshots.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Screenshots der Projekt-Websites
         if: steps.screenshots.outputs.cache-hit != 'true'
         continue-on-error: true
-        run: npm run screenshots
+        run: pnpm screenshots
 
       - name: Daten von GitHub abrufen
-        run: npm run data
+        run: pnpm data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build für die Tests
         if: env.FULL_CHECKS == 'true'
-        run: npm run build
+        run: pnpm build
 
       - name: End-to-End-Tests (Playwright)
         if: env.FULL_CHECKS == 'true'
-        run: npm run test:e2e
+        run: pnpm test:e2e
 
       - name: Lighthouse
         if: env.FULL_CHECKS == 'true'
-        run: npm run test:lighthouse
+        run: pnpm test:lighthouse
 
       - name: Berichte aufbewahren
         if: always() && env.FULL_CHECKS == 'true'
@@ -98,7 +100,7 @@ jobs:
 
       - name: Build für GitHub Pages
         if: github.event_name != 'pull_request'
-        run: npm run build
+        run: pnpm build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 

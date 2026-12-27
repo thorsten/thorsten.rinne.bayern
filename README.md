@@ -17,26 +17,26 @@ Daten der GitHub-API neu gebaut und auf GitHub Pages veröffentlicht wird.
 
 Im Repository liegt `src/data/portfolio.json` mit Beispieldaten, damit ein lokaler Build ohne
 Token funktioniert. Die Seite kennzeichnet sie mit „Beispieldaten“. Im Workflow überschreibt
-`npm run data` die Datei mit echten Werten; sie wird nicht zurück ins Repository geschrieben.
+`pnpm data` die Datei mit echten Werten; sie wird nicht zurück ins Repository geschrieben.
 
 Private oder nicht gefundene Repositories überspringt der Abruf mit einer Warnung im Log.
 
 ## Entwicklung
 
 ```bash
-npm install
-npm run dev            # Entwicklungsserver
-npm run check          # oxlint, oxfmt, Typen und Vitest
-npm run build          # statischer Export nach out/
-npm run test:e2e       # Playwright gegen out/
-npm run test:lighthouse
+pnpm install
+pnpm dev                # Entwicklungsserver
+pnpm check              # oxlint, oxfmt, Typen und Vitest
+pnpm build              # statischer Export nach out/
+pnpm test:e2e           # Playwright gegen out/
+pnpm test:lighthouse
 ```
 
 Echte Daten lokal:
 
 ```bash
-GITHUB_TOKEN=$(gh auth token) npm run data
-npm run screenshots
+GITHUB_TOKEN=$(gh auth token) pnpm data
+pnpm screenshots
 ```
 
 ## Veröffentlichung

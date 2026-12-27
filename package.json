@@ -18,7 +18,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:lighthouse": "lhci autorun",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test"
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
@@ -53,5 +53,6 @@
   },
   "engines": {
     "node": ">=22.18"
-  }
+  },
+  "packageManager": "pnpm@12.31.0"
 }

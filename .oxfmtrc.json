@@ -9,6 +9,6 @@
     "test-results",
     ".lighthouseci",
     "src/data/portfolio.json",
-    "package-lock.json"
+    "pnpm-lock.yaml"
   ]
 }
