@@ -1,50 +1,50 @@
 # thorsten.rinne.bayern
 
-Portfolio und Dashboard für meine Projekte: eine statische Seite, die stündlich aus den
-Daten der GitHub-API neu gebaut und auf GitHub Pages veröffentlicht wird.
+Portfolio and dashboard for my projects: a static site that is rebuilt every hour from
+GitHub API data and published on GitHub Pages.
 
-## Aufbau
+## Structure
 
-| Pfad                           | Inhalt                                                                                                           |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `projects.yml`                 | Welche Repositories erscheinen, mit Kategorie, Kurztext und Website                                              |
-| `scripts/fetch-data.ts`        | Liest `projects.yml`, fragt die GitHub-GraphQL-API ab, prüft die Websites und schreibt `src/data/portfolio.json` |
-| `scripts/screenshots.ts`       | Fotografiert die Projekt-Websites mit Playwright nach `public/screenshots/`                                      |
-| `src/app`, `src/components`    | Die Seite (Next.js App Router, statischer Export, Tailwind CSS)                                                  |
-| `src/lib`                      | Auswertung und Formatierung der Daten                                                                            |
-| `tests/unit`, `tests/e2e`      | Vitest-Tests und Playwright-Tests samt Barrierefreiheitsprüfung                                                  |
-| `.github/workflows/deploy.yml` | Prüfen, bauen und veröffentlichen                                                                                |
+| Path                           | Contents                                                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `projects.yml`                 | Which repositories appear, with category, short text and website                                               |
+| `scripts/fetch-data.ts`        | Reads `projects.yml`, queries the GitHub GraphQL API, checks the websites and writes `src/data/portfolio.json` |
+| `scripts/screenshots.ts`       | Takes screenshots of the project websites with Playwright into `public/screenshots/`                           |
+| `src/app`, `src/components`    | The site (Next.js App Router, static export, Tailwind CSS)                                                     |
+| `src/lib`                      | Aggregation and formatting of the data                                                                         |
+| `tests/unit`, `tests/e2e`      | Vitest tests and Playwright tests including accessibility checks                                               |
+| `.github/workflows/deploy.yml` | Check, build and publish                                                                                       |
 
-Im Repository liegt `src/data/portfolio.json` mit Beispieldaten, damit ein lokaler Build ohne
-Token funktioniert. Die Seite kennzeichnet sie mit „Beispieldaten“. Im Workflow überschreibt
-`pnpm data` die Datei mit echten Werten; sie wird nicht zurück ins Repository geschrieben.
+The repository contains `src/data/portfolio.json` with example data, so a local build works
+without a token. The site marks it as "Beispieldaten". In the workflow, `pnpm data` overwrites
+the file with real values; it is not written back to the repository.
 
-Private oder nicht gefundene Repositories überspringt der Abruf mit einer Warnung im Log.
+Private repositories and repositories that cannot be found are skipped with a warning in the log.
 
-## Entwicklung
+## Development
 
 ```bash
 pnpm install
-pnpm dev                # Entwicklungsserver
-pnpm check              # oxlint, oxfmt, Typen und Vitest
-pnpm build              # statischer Export nach out/
-pnpm test:e2e           # Playwright gegen out/
+pnpm dev               # development server
+pnpm check             # oxlint, oxfmt, types and Vitest
+pnpm build             # static export to out/
+pnpm test:e2e          # Playwright against out/
 pnpm test:lighthouse
 ```
 
-Echte Daten lokal:
+Real data locally:
 
 ```bash
 GITHUB_TOKEN=$(gh auth token) pnpm data
 pnpm screenshots
 ```
 
-## Veröffentlichung
+## Deployment
 
-Der Workflow läuft bei jedem Push auf `main`, stündlich und auf Knopfdruck. Bei Änderungen
-laufen alle Prüfungen; die stündlichen Läufe holen nur neue Daten, bauen und veröffentlichen.
+The workflow runs on every push to `main`, every hour and on demand. Changes trigger all
+checks; the hourly runs only fetch new data, build and publish.
 
-In den Repository-Einstellungen muss unter **Pages** als Quelle **GitHub Actions** gewählt sein.
-Für die eigene Adresse dort `thorsten.rinne.bayern` als Custom Domain eintragen und beim
-DNS-Anbieter einen CNAME von `thorsten.rinne.bayern` auf `thorsten.github.io` anlegen.
-Der Basispfad der Seite richtet sich automatisch nach dieser Einstellung.
+In the repository settings, **Pages** must use **GitHub Actions** as its source. For the custom
+address, enter `thorsten.rinne.bayern` as the custom domain there and create a CNAME record from
+`thorsten.rinne.bayern` to `thorsten.github.io` at the DNS provider. The base path of the site
+follows this setting automatically.
