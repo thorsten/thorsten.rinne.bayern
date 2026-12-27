@@ -106,12 +106,12 @@
       "live": null
     },
     {
-      "slug": "singoldstrom",
-      "repo": "thorsten/singoldstrom",
+      "slug": "singoldstrom-de",
+      "repo": "thorsten/singoldstrom.de",
       "name": "Singoldstrom",
       "category": "Schwabmünchen",
       "description": "Energie-Dashboard für Schwabmünchen mit PV-Erzeugung und Ladesäulen.",
-      "url": "https://github.com/thorsten/singoldstrom",
+      "url": "https://github.com/thorsten/singoldstrom.de",
       "website": "singoldstrom.de",
       "license": "MIT",
       "language": "TypeScript",
@@ -149,12 +149,12 @@
       }
     },
     {
-      "slug": "singoldtakt",
-      "repo": "thorsten/singoldtakt",
+      "slug": "singoldtakt-de",
+      "repo": "thorsten/singoldtakt.de",
       "name": "Singoldtakt",
       "category": "Schwabmünchen",
       "description": "Pendlerportal zur Zugpünktlichkeit am Bahnhof Schwabmünchen.",
-      "url": "https://github.com/thorsten/singoldtakt",
+      "url": "https://github.com/thorsten/singoldtakt.de",
       "website": "singoldtakt.de",
       "license": "MIT",
       "language": "TypeScript",
@@ -192,12 +192,12 @@
       }
     },
     {
-      "slug": "singoldlive",
-      "repo": "thorsten/singoldlive",
+      "slug": "singoldlive-de",
+      "repo": "thorsten/singoldlive.de",
       "name": "Singoldlive",
       "category": "Schwabmünchen",
       "description": "Schwabmünchen als 3D-Stadtansicht mit Live-Daten.",
-      "url": "https://github.com/thorsten/singoldlive",
+      "url": "https://github.com/thorsten/singoldlive.de",
       "website": "singoldlive.de",
       "license": "MIT",
       "language": "TypeScript",
@@ -235,12 +235,12 @@
       }
     },
     {
-      "slug": "singoldstau",
-      "repo": "thorsten/singoldstau",
+      "slug": "singoldstau-de",
+      "repo": "thorsten/singoldstau.de",
       "name": "Singoldstau",
       "category": "Schwabmünchen",
       "description": "PWA, die vorhersagt, wann die Schranke am Bahnübergang beim Bahnhof unten ist.",
-      "url": "https://github.com/thorsten/singoldstau",
+      "url": "https://github.com/thorsten/singoldstau.de",
       "website": null,
       "license": "MIT",
       "language": "TypeScript",
@@ -491,42 +491,6 @@
       "live": null
     },
     {
-      "slug": "prospektor",
-      "repo": "thorsten/prospektor",
-      "name": "Prospektor",
-      "category": "Apps & Tools",
-      "description": "Selbst gehosteter Dienst, der Supermarktangebote für eine Produktliste vergleicht und gute Angebote meldet.",
-      "url": "https://github.com/thorsten/prospektor",
-      "website": null,
-      "license": "MIT",
-      "language": "TypeScript",
-      "languageColor": "#3178c6",
-      "forks": 0,
-      "openPullRequests": 0,
-      "commits30": 5,
-      "lastCommit": "2026-12-06T15:00:00.000Z",
-      "weekly": [
-        2,
-        3,
-        3,
-        1,
-        2,
-        1,
-        2,
-        2,
-        2,
-        3,
-        2,
-        3
-      ],
-      "screenshot": null,
-      "status": null,
-      "featured": false,
-      "wide": false,
-      "ecosystem": [],
-      "live": null
-    },
-    {
       "slug": "imposter",
       "repo": "thorsten/imposter",
       "name": "Imposter",
@@ -755,10 +719,10 @@
       "url": "https://github.com/thorsten/phpMyFAQ/commits"
     },
     {
-      "repo": "singoldlive",
+      "repo": "singoldlive.de",
       "message": "feat: Ladesäulen-Status in der 3D-Ansicht",
       "date": "2026-12-27T10:00:00.000Z",
-      "url": "https://github.com/thorsten/singoldlive/commits"
+      "url": "https://github.com/thorsten/singoldlive.de/commits"
     },
     {
       "repo": "foehn",
@@ -802,10 +766,10 @@
       "createdAt": "2026-12-24T12:00:00.000Z"
     },
     {
-      "repo": "singoldlive",
+      "repo": "singoldlive.de",
       "title": "feat: Tag-Nacht-Beleuchtung",
       "number": 23,
-      "url": "https://github.com/thorsten/singoldlive/pulls",
+      "url": "https://github.com/thorsten/singoldlive.de/pulls",
       "createdAt": "2026-12-23T11:00:00.000Z"
     },
     {

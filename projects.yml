@@ -37,26 +37,26 @@ projects:
     website: voltopia.rinne.bayern
     description: "Low-Poly-Städtebauspiel: Erneuerbare und Speicher gegen die Last einer wachsenden Stadt ausbalancieren."
 
-  - repo: thorsten/singoldstrom
+  - repo: thorsten/singoldstrom.de
     title: Singoldstrom
     category: Schwabmünchen
     website: singoldstrom.de
     description: Energie-Dashboard für Schwabmünchen mit PV-Erzeugung und Ladesäulen.
 
-  - repo: thorsten/singoldtakt
+  - repo: thorsten/singoldtakt.de
     title: Singoldtakt
     category: Schwabmünchen
     website: singoldtakt.de
     description: Pendlerportal zur Zugpünktlichkeit am Bahnhof Schwabmünchen.
 
-  - repo: thorsten/singoldlive
+  - repo: thorsten/singoldlive.de
     title: Singoldlive
     category: Schwabmünchen
     wide: true
     website: singoldlive.de
     description: Schwabmünchen als 3D-Stadtansicht mit Live-Daten.
 
-  - repo: thorsten/singoldstau
+  - repo: thorsten/singoldstau.de
     title: Singoldstau
     category: Schwabmünchen
     description: PWA, die vorhersagt, wann die Schranke am Bahnübergang beim Bahnhof unten ist.
@@ -90,11 +90,6 @@ projects:
     title: Maintenance Agent
     category: Apps & Tools
     description: Geplante Pipeline, die Renovate- und Dependabot-PRs mit Konflikten oder rotem CI repariert.
-
-  - repo: thorsten/prospektor
-    title: Prospektor
-    category: Apps & Tools
-    description: Selbst gehosteter Dienst, der Supermarktangebote für eine Produktliste vergleicht und gute Angebote meldet.
 
   - repo: thorsten/imposter
     title: Imposter

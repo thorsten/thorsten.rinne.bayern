@@ -63,7 +63,7 @@ describe("project selection", () => {
 
 describe("kpis", () => {
   it("sums pull requests and commits over all projects", () => {
-    expect(kpis(portfolio).map((kpi) => kpi.value)).toEqual([14, 11, 341]);
+    expect(kpis(portfolio).map((kpi) => kpi.value)).toEqual([13, 11, 336]);
   });
 });
 

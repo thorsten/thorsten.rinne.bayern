@@ -17,15 +17,15 @@ function renderSection() {
 describe("ProjectsSection", () => {
   it("shows every project as a card", () => {
     renderSection();
-    expect(within(screen.getByTestId("project-cards")).getAllByRole("article")).toHaveLength(13);
-    expect(screen.getByText("13 von 13 Repositories")).toBeInTheDocument();
+    expect(within(screen.getByTestId("project-cards")).getAllByRole("article")).toHaveLength(12);
+    expect(screen.getByText("12 von 12 Repositories")).toBeInTheDocument();
   });
 
   it("filters by category", async () => {
     const user = renderSection();
     await user.click(screen.getByRole("button", { name: "Schwabmünchen" }));
     expect(screen.getAllByRole("article")).toHaveLength(4);
-    expect(screen.getByText("4 von 13 Repositories")).toBeInTheDocument();
+    expect(screen.getByText("4 von 12 Repositories")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Schwabmünchen" })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -36,7 +36,7 @@ describe("ProjectsSection", () => {
     const user = renderSection();
     await user.click(screen.getByRole("button", { name: "Liste" }));
     const list = screen.getByTestId("project-list");
-    expect(within(list).getAllByRole("article")).toHaveLength(13);
+    expect(within(list).getAllByRole("article")).toHaveLength(12);
     expect(within(list).getByRole("heading", { name: "Apps & Tools" })).toBeInTheDocument();
     expect(screen.queryByTestId("project-cards")).not.toBeInTheDocument();
   });
