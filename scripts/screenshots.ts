@@ -20,7 +20,8 @@ await mkdir(TARGET, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.PW_CHANNEL });
 const context = await browser.newContext({
   viewport: { width: 1200, height: 750 },
-  deviceScaleFactor: 1,
+  // Rendered at desktop width, stored at 900 x 563 px to keep the page light.
+  deviceScaleFactor: 0.75,
   locale: "de-DE",
   colorScheme: "light",
 });

@@ -74,8 +74,8 @@ export function BrowserFrame({
         <img
           src={asset(screenshot)}
           alt=""
-          width={1200}
-          height={750}
+          width={900}
+          height={563}
           loading="lazy"
           decoding="async"
           className="min-h-0 w-full flex-1 object-cover object-top"
