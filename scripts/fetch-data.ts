@@ -1,0 +1,356 @@
+// Reads projects.yml, asks the GitHub GraphQL API about every repository and
+// writes the snapshot the site is built from (src/data/portfolio.json).
+//
+// Needs GITHUB_TOKEN (or GH_TOKEN). Without a token the committed example
+// data stays in place, so a local build still works.
+
+import { existsSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
+import { parse } from "yaml";
+import { languageShares } from "../src/lib/aggregate.ts";
+import type {
+  Commit,
+  LiveValue,
+  Maintenance,
+  Portfolio,
+  Project,
+  ProjectConfig,
+  PullRequest,
+  SiteStatus,
+} from "../src/lib/types.ts";
+
+const ROOT = new URL("../", import.meta.url);
+const OUTPUT = new URL("src/data/portfolio.json", ROOT);
+const DAY = 86_400_000;
+const HEATMAP_DAYS = 182;
+const SPARK_WEEKS = 12;
+const MAX_HISTORY_PAGES = 30;
+
+const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN;
+
+interface GraphQLResponse<T> {
+  data?: T;
+  errors?: { type?: string; message: string }[];
+}
+
+async function graphql<T>(query: string, variables: Record<string, unknown>): Promise<T> {
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${token}`,
+      "content-type": "application/json",
+      "user-agent": "thorsten.rinne.bayern",
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!response.ok) throw new Error(`GitHub API: HTTP ${response.status}`);
+  const body = (await response.json()) as GraphQLResponse<T>;
+  if (!body.data) throw new Error(body.errors?.map((error) => error.message).join("; "));
+  return body.data;
+}
+
+const REPOSITORY_QUERY = `
+  query Repository($owner: String!, $name: String!, $since30: GitTimestamp!) {
+    repository(owner: $owner, name: $name) {
+      nameWithOwner
+      name
+      description
+      url
+      homepageUrl
+      isPrivate
+      forkCount
+      licenseInfo { spdxId }
+      primaryLanguage { name color }
+      languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+        edges { size node { name color } }
+      }
+      pullRequests(states: OPEN, first: 5, orderBy: { field: CREATED_AT, direction: DESC }) {
+        totalCount
+        nodes { title number url createdAt }
+      }
+      defaultBranchRef {
+        target {
+          ... on Commit {
+            recent: history(first: 5) { nodes { messageHeadline committedDate url } }
+            month: history(since: $since30) { totalCount }
+          }
+        }
+      }
+    }
+  }`;
+
+const HISTORY_QUERY = `
+  query History($owner: String!, $name: String!, $since: GitTimestamp!, $after: String) {
+    repository(owner: $owner, name: $name) {
+      defaultBranchRef {
+        target {
+          ... on Commit {
+            history(since: $since, first: 100, after: $after) {
+              pageInfo { hasNextPage endCursor }
+              nodes { committedDate }
+            }
+          }
+        }
+      }
+    }
+  }`;
+
+const SEARCH_QUERY = `
+  query Maintenance($merged: String!, $open: String!) {
+    merged: search(query: $merged, type: ISSUE, first: 1) {
+      issueCount
+      nodes { ... on PullRequest { mergedAt } }
+    }
+    open: search(query: $open, type: ISSUE, first: 1) { issueCount }
+  }`;
+
+interface RepositoryData {
+  repository: {
+    nameWithOwner: string;
+    name: string;
+    description: string | null;
+    url: string;
+    homepageUrl: string | null;
+    isPrivate: boolean;
+    forkCount: number;
+    licenseInfo: { spdxId: string | null } | null;
+    primaryLanguage: { name: string; color: string | null } | null;
+    languages: { edges: { size: number; node: { name: string; color: string | null } }[] };
+    pullRequests: {
+      totalCount: number;
+      nodes: { title: string; number: number; url: string; createdAt: string }[];
+    };
+    defaultBranchRef: {
+      target: {
+        recent?: { nodes: { messageHeadline: string; committedDate: string; url: string }[] };
+        month?: { totalCount: number };
+      } | null;
+    } | null;
+  } | null;
+}
+
+interface HistoryData {
+  repository: {
+    defaultBranchRef: {
+      target: {
+        history?: {
+          pageInfo: { hasNextPage: boolean; endCursor: string | null };
+          nodes: { committedDate: string }[];
+        };
+      } | null;
+    } | null;
+  } | null;
+}
+
+interface SearchData {
+  merged: { issueCount: number; nodes: { mergedAt?: string }[] };
+  open: { issueCount: number };
+}
+
+function slugify(repo: string): string {
+  return repo
+    .split("/")[1]!
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-");
+}
+
+function stripProtocol(url: string): string {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
+async function commitDates(owner: string, name: string, since: string): Promise<string[]> {
+  const dates: string[] = [];
+  let after: string | null = null;
+  for (let page = 0; page < MAX_HISTORY_PAGES; page++) {
+    const data: HistoryData = await graphql<HistoryData>(HISTORY_QUERY, {
+      owner,
+      name,
+      since,
+      after,
+    });
+    const history = data.repository?.defaultBranchRef?.target?.history;
+    if (!history) break;
+    dates.push(...history.nodes.map((node) => node.committedDate));
+    if (!history.pageInfo.hasNextPage) break;
+    after = history.pageInfo.endCursor;
+  }
+  return dates;
+}
+
+async function siteStatus(website: string): Promise<SiteStatus> {
+  const started = performance.now();
+  try {
+    const response = await fetch(`https://${website}`, {
+      redirect: "follow",
+      signal: AbortSignal.timeout(10_000),
+      headers: { "user-agent": "thorsten.rinne.bayern status check" },
+    });
+    return { ok: response.ok, ms: Math.round(performance.now() - started) };
+  } catch {
+    return { ok: false, ms: null };
+  }
+}
+
+async function liveValue(config: NonNullable<ProjectConfig["live"]>): Promise<LiveValue | null> {
+  try {
+    const response = await fetch(config.url, { signal: AbortSignal.timeout(10_000) });
+    if (!response.ok) return null;
+    let value: unknown = await response.json();
+    for (const key of config.path.split(".")) {
+      if (typeof value !== "object" || value === null) return null;
+      value = (value as Record<string, unknown>)[key];
+    }
+    if (typeof value !== "number" && typeof value !== "string") return null;
+    const text = typeof value === "number" ? value.toLocaleString("de-DE") : value;
+    return { label: config.label, value: text, unit: config.unit ?? "" };
+  } catch {
+    return null;
+  }
+}
+
+function screenshotFor(slug: string): string | null {
+  const file = `screenshots/${slug}.jpg`;
+  return existsSync(new URL(`public/${file}`, ROOT)) ? `/${file}` : null;
+}
+
+async function maintenance(repos: string[], now: Date): Promise<Maintenance | null> {
+  const scope = repos.map((repo) => `repo:${repo}`).join(" ");
+  const monthStart = `${now.toISOString().slice(0, 7)}-01`;
+  let merged = 0;
+  let open = 0;
+  let lastMergedAt: string | null = null;
+  try {
+    for (const bot of ["app/dependabot", "app/renovate"]) {
+      const data = await graphql<SearchData>(SEARCH_QUERY, {
+        merged: `${scope} is:pr is:merged author:${bot} merged:>=${monthStart} sort:updated-desc`,
+        open: `${scope} is:pr is:open author:${bot}`,
+      });
+      merged += data.merged.issueCount;
+      open += data.open.issueCount;
+      const mergedAt = data.merged.nodes[0]?.mergedAt ?? null;
+      if (mergedAt && (!lastMergedAt || mergedAt > lastMergedAt)) lastMergedAt = mergedAt;
+    }
+    return { merged, open, lastMergedAt };
+  } catch (error) {
+    console.warn(`Wartungs-Status nicht ermittelt: ${(error as Error).message}`);
+    return null;
+  }
+}
+
+async function main(): Promise<void> {
+  if (!token) {
+    console.warn("Kein GITHUB_TOKEN gesetzt: Die Beispieldaten bleiben unverändert.");
+    return;
+  }
+
+  const config = parse(await readFile(new URL("projects.yml", ROOT), "utf8")) as {
+    projects: ProjectConfig[];
+  };
+  const now = new Date();
+  const since30 = new Date(now.getTime() - 30 * DAY).toISOString();
+  const sinceHeatmap = new Date(now.getTime() - HEATMAP_DAYS * DAY).toISOString();
+
+  const projects: Project[] = [];
+  const commits: Commit[] = [];
+  const pullRequests: PullRequest[] = [];
+  const heatmap = Array.from({ length: HEATMAP_DAYS }, () => 0);
+  const languageBytes: Record<string, { size: number; color: string }> = {};
+
+  for (const entry of config.projects) {
+    const [owner, name] = entry.repo.split("/") as [string, string];
+    let data: RepositoryData;
+    try {
+      data = await graphql<RepositoryData>(REPOSITORY_QUERY, { owner, name, since30 });
+    } catch (error) {
+      console.warn(`${entry.repo}: übersprungen (${(error as Error).message})`);
+      continue;
+    }
+    const repository = data.repository;
+    if (!repository || repository.isPrivate) {
+      console.warn(`${entry.repo}: übersprungen (nicht gefunden oder privat)`);
+      continue;
+    }
+
+    const target = repository.defaultBranchRef?.target;
+    const dates = await commitDates(owner, name, sinceHeatmap);
+    const weekly = Array.from({ length: SPARK_WEEKS }, () => 0);
+    for (const date of dates) {
+      const daysAgo = Math.floor((now.getTime() - new Date(date).getTime()) / DAY);
+      if (daysAgo < 0 || daysAgo >= HEATMAP_DAYS) continue;
+      heatmap[HEATMAP_DAYS - 1 - daysAgo]! += 1;
+      const weeksAgo = Math.floor(daysAgo / 7);
+      if (weeksAgo < SPARK_WEEKS) weekly[SPARK_WEEKS - 1 - weeksAgo]! += 1;
+    }
+
+    for (const edge of repository.languages.edges) {
+      const known = languageBytes[edge.node.name];
+      languageBytes[edge.node.name] = {
+        size: (known?.size ?? 0) + edge.size,
+        color: edge.node.color ?? "#9AA3B2",
+      };
+    }
+
+    const slug = slugify(entry.repo);
+    const website =
+      entry.website ?? (repository.homepageUrl ? stripProtocol(repository.homepageUrl) : null);
+    const title = entry.title ?? repository.name;
+
+    for (const commit of target?.recent?.nodes ?? []) {
+      commits.push({
+        repo: repository.name,
+        message: commit.messageHeadline,
+        date: commit.committedDate,
+        url: commit.url,
+      });
+    }
+    for (const pull of repository.pullRequests.nodes) {
+      pullRequests.push({ repo: repository.name, ...pull });
+    }
+
+    projects.push({
+      slug,
+      repo: repository.nameWithOwner,
+      name: title,
+      category: entry.category,
+      description: entry.description ?? repository.description ?? "",
+      url: repository.url,
+      website,
+      license: repository.licenseInfo?.spdxId ?? null,
+      language: repository.primaryLanguage?.name ?? null,
+      languageColor: repository.primaryLanguage?.color ?? null,
+      forks: repository.forkCount,
+      openPullRequests: repository.pullRequests.totalCount,
+      commits30: target?.month?.totalCount ?? 0,
+      lastCommit: target?.recent?.nodes[0]?.committedDate ?? null,
+      weekly,
+      screenshot: screenshotFor(slug),
+      status: website ? await siteStatus(website) : null,
+      featured: entry.featured ?? false,
+      wide: entry.wide ?? false,
+      ecosystem: entry.ecosystem ?? [],
+      live: entry.live ? await liveValue(entry.live) : null,
+    });
+    console.log(`${entry.repo}: ok`);
+  }
+
+  if (projects.length === 0) throw new Error("Kein einziges Repository konnte gelesen werden.");
+
+  const portfolio: Portfolio = {
+    sample: false,
+    generatedAt: now.toISOString(),
+    projects,
+    heatmap,
+    commits: commits.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5),
+    pullRequests: pullRequests.sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5),
+    maintenance: await maintenance(
+      projects.map((project) => project.repo),
+      now,
+    ),
+    languages: languageShares(languageBytes),
+  };
+
+  await writeFile(OUTPUT, `${JSON.stringify(portfolio, null, 2)}\n`);
+  console.log(`${projects.length} Projekte geschrieben.`);
+}
+
+await main();

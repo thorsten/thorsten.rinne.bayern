@@ -1,0 +1,127 @@
+name: Build und Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Stündlich, bewusst nicht zur vollen Stunde.
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Stündliche Läufe bauen und veröffentlichen nur; die Prüfungen laufen bei jeder Änderung.
+  FULL_CHECKS: ${{ github.event_name != 'schedule' }}
+
+jobs:
+  build:
+    name: Prüfen und bauen
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint, Format und Typen
+        if: env.FULL_CHECKS == 'true'
+        run: npm run lint && npm run format:check && npm run typecheck
+
+      - name: Unit-Tests (Vitest)
+        if: env.FULL_CHECKS == 'true'
+        run: npm test
+
+      - name: Tagesdatum für den Screenshot-Cache
+        id: day
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Screenshots aus dem Cache
+        id: screenshots
+        uses: actions/cache@v6
+        with:
+          path: public/screenshots
+          key: screenshots-${{ steps.day.outputs.date }}-${{ hashFiles('projects.yml') }}
+
+      - name: Chromium für Playwright
+        if: env.FULL_CHECKS == 'true' || steps.screenshots.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Screenshots der Projekt-Websites
+        if: steps.screenshots.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: npm run screenshots
+
+      - name: Daten von GitHub abrufen
+        run: npm run data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build für die Tests
+        if: env.FULL_CHECKS == 'true'
+        run: npm run build
+
+      - name: End-to-End-Tests (Playwright)
+        if: env.FULL_CHECKS == 'true'
+        run: npm run test:e2e
+
+      - name: Lighthouse
+        if: env.FULL_CHECKS == 'true'
+        run: npm run test:lighthouse
+
+      - name: Berichte aufbewahren
+        if: always() && env.FULL_CHECKS == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: berichte
+          path: |
+            playwright-report
+            .lighthouseci/reports
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: GitHub Pages konfigurieren
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v6
+
+      - name: Build für GitHub Pages
+        if: github.event_name != 'pull_request'
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Artefakt für GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    name: Veröffentlichen
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

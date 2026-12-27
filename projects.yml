@@ -1,0 +1,102 @@
+# Welche Repositories auf der Seite erscheinen.
+#
+# repo:        owner/name auf GitHub (Pflicht). Private oder nicht gefundene
+#              Repositories werden beim Build übersprungen.
+# category:    Gruppe für Filter und Listenansicht (Pflicht).
+# title:       Anzeigename, falls er vom Repository-Namen abweicht.
+# description: Eigener Kurztext; sonst gilt die Beschreibung von GitHub.
+# website:     Adresse ohne https://; sonst gilt die Homepage von GitHub.
+# featured:    true für die große Fläche oben (genau ein Projekt).
+# wide:        true für eine doppelt breite Karte.
+# ecosystem:   Zusätzliche Repositories als Linkzeile (nur beim Fokus-Projekt).
+# live:        Ein Live-Wert aus dem Projekt, beim Build per JSON-Abruf gelesen:
+#                live:
+#                  label: PV-Leistung in Schwabmünchen
+#                  url: https://singoldstrom.de/api/current.json
+#                  path: pv.power_mw        # Punkt-Pfad im JSON
+#                  unit: MW
+#              Ohne live-Einträge entfällt der Abschnitt „Schwabmünchen, gerade jetzt“.
+
+projects:
+  - repo: thorsten/phpMyFAQ
+    category: Open Source
+    featured: true
+    website: www.phpmyfaq.de
+    description: Open-Source-FAQ-Plattform für PHP 8.4+ mit MySQL, PostgreSQL und weiteren Datenbanken.
+    ecosystem:
+      - { label: Website, repo: phpMyFAQ/www.phpmyfaq.de }
+      - { label: API-Doku, repo: phpMyFAQ/api-docs.phpmyfaq.de }
+      - { label: Statusseite, repo: phpMyFAQ/status.phpmyfaq.de }
+      - { label: Downloads, repo: phpMyFAQ/download.phpmyfaq.de }
+      - { label: API-Dienst, repo: phpMyFAQ/api.phpmyfaq.de }
+      - { label: Passwort-Werkzeug, repo: phpMyFAQ/password.phpmyfaq.de }
+
+  - repo: thorsten/Voltopia
+    category: Energie
+    wide: true
+    website: voltopia.rinne.bayern
+    description: "Low-Poly-Städtebauspiel: Erneuerbare und Speicher gegen die Last einer wachsenden Stadt ausbalancieren."
+
+  - repo: thorsten/singoldstrom
+    title: Singoldstrom
+    category: Schwabmünchen
+    website: singoldstrom.de
+    description: Energie-Dashboard für Schwabmünchen mit PV-Erzeugung und Ladesäulen.
+
+  - repo: thorsten/singoldtakt
+    title: Singoldtakt
+    category: Schwabmünchen
+    website: singoldtakt.de
+    description: Pendlerportal zur Zugpünktlichkeit am Bahnhof Schwabmünchen.
+
+  - repo: thorsten/singoldlive
+    title: Singoldlive
+    category: Schwabmünchen
+    wide: true
+    website: singoldlive.de
+    description: Schwabmünchen als 3D-Stadtansicht mit Live-Daten.
+
+  - repo: thorsten/singoldstau
+    title: Singoldstau
+    category: Schwabmünchen
+    description: PWA, die vorhersagt, wann die Schranke am Bahnübergang beim Bahnhof unten ist.
+
+  - repo: thorsten/foehn
+    title: Föhn
+    category: Energie
+    wide: true
+    description: Schlanker FHEM-Ersatz in Rust mit LWZ-Modul, REST-API und MQTT für Home Assistant.
+
+  - repo: thorsten/lwz-cockpit
+    title: LWZ Cockpit
+    category: Energie
+    description: Web-App für die Stiebel Eltron LWZ 304 Trend als Ersatz für die Servicewelt-Oberfläche.
+
+  - repo: thorsten/Kelpie
+    category: Apps & Tools
+    description: Steuert Herdr-Spaces vom iPad oder iPhone aus per USB.
+
+  - repo: thorsten/sandbox-watcher
+    title: Sandbox Watcher
+    category: Apps & Tools
+    description: Desktop-App, die Sandbox-Container überwacht, nur lesend und für drei Betriebssysteme.
+
+  - repo: thorsten/maintenance-watcher
+    title: Maintenance Watcher
+    category: Apps & Tools
+    description: macOS-Menüleisten-App, die offene Dependency-Update-PRs anzeigt.
+
+  - repo: thorsten/maintenance-agent
+    title: Maintenance Agent
+    category: Apps & Tools
+    description: Geplante Pipeline, die Renovate- und Dependabot-PRs mit Konflikten oder rotem CI repariert.
+
+  - repo: thorsten/prospektor
+    title: Prospektor
+    category: Apps & Tools
+    description: Selbst gehosteter Dienst, der Supermarktangebote für eine Produktliste vergleicht und gute Angebote meldet.
+
+  - repo: thorsten/imposter
+    title: Imposter
+    category: Apps & Tools
+    description: Offline-fähige Web-App für das Partyspiel Impostor.

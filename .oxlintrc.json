@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "nextjs", "import", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "nextjs/no-img-element": "off",
+    "react/react-in-jsx-scope": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "import/no-unassigned-import": "off"
+  },
+  "ignorePatterns": [
+    "out",
+    ".next",
+    "node_modules",
+    "playwright-report",
+    "test-results",
+    ".lighthouseci",
+    "next-env.d.ts"
+  ]
+}
