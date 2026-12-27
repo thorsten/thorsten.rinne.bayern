@@ -38,7 +38,7 @@ projects:
   - repo: thorsten/Voltopia
     category: Energie
     wide: true
-    website: voltopia.rinne.bayern
+    website: thorsten.github.io/Voltopia/
     description: "Low-Poly-Städtebauspiel: Erneuerbare und Speicher gegen die Last einer wachsenden Stadt ausbalancieren."
 
   - repo: thorsten/singoldstrom.de

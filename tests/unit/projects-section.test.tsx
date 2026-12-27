@@ -49,7 +49,7 @@ describe("ProjectsSection", () => {
     );
     expect(screen.getByRole("link", { name: "Website von Voltopia" })).toHaveAttribute(
       "href",
-      "https://voltopia.rinne.bayern",
+      "https://thorsten.github.io/Voltopia/",
     );
     expect(screen.queryByRole("link", { name: "Website von Föhn" })).not.toBeInTheDocument();
   });
