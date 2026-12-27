@@ -6,6 +6,8 @@
 # title:       Anzeigename, falls er vom Repository-Namen abweicht.
 # description: Eigener Kurztext; sonst gilt die Beschreibung von GitHub.
 # website:     Adresse ohne https://; sonst gilt die Homepage von GitHub.
+# Bild:        Von jeder Website entsteht beim Build ein Screenshot. Ein eigenes Bild
+#              unter public/project-images/<slug>.jpg (900 x 563 px) hat Vorrang.
 # featured:    true für die große Fläche oben (genau ein Projekt).
 # wide:        true für eine doppelt breite Karte.
 # ecosystem:   Zusätzliche Repositories als Linkzeile (nur beim Fokus-Projekt).
@@ -79,6 +81,7 @@ projects:
     title: Singoldstau
     category: Schwabmünchen
     description: PWA, die vorhersagt, wann die Schranke am Bahnübergang beim Bahnhof unten ist.
+    website: singoldstau.de
     live:
       label: Schließungen der Schranke in den nächsten Stunden
       url: https://singoldstau.de/api/forecast
@@ -99,23 +102,28 @@ projects:
   - repo: thorsten/Kelpie
     category: Apps & Tools
     description: Steuert Herdr-Spaces vom iPad oder iPhone aus per USB.
+    website: thorsten.github.io/Kelpie
 
   - repo: thorsten/sandbox-watcher
     title: Sandbox Watcher
     category: Apps & Tools
     description: Desktop-App, die Sandbox-Container überwacht, nur lesend und für drei Betriebssysteme.
+    website: thorsten.github.io/sandbox-watcher
 
   - repo: thorsten/maintenance-watcher
     title: Maintenance Watcher
     category: Apps & Tools
     description: macOS-Menüleisten-App, die offene Dependency-Update-PRs anzeigt.
+    website: thorsten.github.io/maintenance-watcher
 
   - repo: thorsten/maintenance-agent
     title: Maintenance Agent
     category: Apps & Tools
     description: Geplante Pipeline, die Renovate- und Dependabot-PRs mit Konflikten oder rotem CI repariert.
+    website: thorsten.github.io/maintenance-agent
 
   - repo: thorsten/imposter
     title: Imposter
     category: Apps & Tools
     description: Offline-fähige Web-App für das Partyspiel Impostor.
+    website: imposter.rinne.bayern

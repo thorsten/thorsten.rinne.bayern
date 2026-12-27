@@ -202,9 +202,14 @@ async function liveValue(config: NonNullable<ProjectConfig["live"]>): Promise<Li
   }
 }
 
+// A picture committed to public/project-images/ wins over the generated
+// website screenshot, so projects without a public site can show one too.
 function screenshotFor(slug: string): string | null {
-  const file = `screenshots/${slug}.jpg`;
-  return existsSync(new URL(`public/${file}`, ROOT)) ? `/${file}` : null;
+  for (const folder of ["project-images", "screenshots"]) {
+    const file = `${folder}/${slug}.jpg`;
+    if (existsSync(new URL(`public/${file}`, ROOT))) return `/${file}`;
+  }
+  return null;
 }
 
 async function maintenance(repos: string[], now: Date): Promise<Maintenance | null> {
