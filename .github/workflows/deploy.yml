@@ -5,8 +5,8 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    # Stündlich, bewusst nicht zur vollen Stunde.
-    - cron: "17 * * * *"
+    # Alle 30 Minuten, bewusst nicht zur vollen oder halben Stunde.
+    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Stündliche Läufe bauen und veröffentlichen nur; die Prüfungen laufen bei jeder Änderung.
+  # Geplante Läufe bauen und veröffentlichen nur; die Prüfungen laufen bei jeder Änderung.
   FULL_CHECKS: ${{ github.event_name != 'schedule' }}
 
 jobs:

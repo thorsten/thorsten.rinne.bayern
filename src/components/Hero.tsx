@@ -64,7 +64,7 @@ export function Hero({ portfolio }: { portfolio: Portfolio }) {
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-night-line pt-4 text-[13px] text-night-muted">
           <span className="flex items-center gap-2">
             <StatusDot />
-            Stand {formatDateTime(portfolio.generatedAt)} · stündlich
+            Stand {formatDateTime(portfolio.generatedAt)} · alle 30 Minuten
           </span>
           {portfolio.sample && (
             <span className="rounded-full border border-night-line px-2.5 py-0.5">

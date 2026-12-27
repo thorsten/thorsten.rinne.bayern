@@ -1,6 +1,6 @@
 # thorsten.rinne.bayern
 
-Portfolio and dashboard for my projects: a static site that is rebuilt every hour from
+Portfolio and dashboard for my projects: a static site that is rebuilt every 30 minutes from
 GitHub API data and published on GitHub Pages.
 
 ## Structure
@@ -49,8 +49,8 @@ pnpm screenshots
 
 ## Deployment
 
-The workflow runs on every push to `main`, every hour and on demand. Changes trigger all
-checks; the hourly runs only fetch new data, build and publish.
+The workflow runs on every push to `main`, every 30 minutes and on demand. Changes trigger all
+checks; the scheduled runs only fetch new data, build and publish.
 
 In the repository settings, **Pages** must use **GitHub Actions** as its source. For the custom
 address, enter `thorsten.rinne.bayern` as the custom domain there and create a CNAME record from

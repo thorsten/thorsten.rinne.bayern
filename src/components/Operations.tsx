@@ -13,7 +13,7 @@ export function Operations({ portfolio }: { portfolio: Portfolio }) {
 
   return (
     <section id="betrieb" aria-labelledby="betrieb-titel" className="mt-24 scroll-mt-6">
-      <Eyebrow>Stündlich geprüft</Eyebrow>
+      <Eyebrow>Alle 30 Minuten geprüft</Eyebrow>
       <SectionTitle id="betrieb-titel">Betrieb und Pflege</SectionTitle>
       <div className="flex flex-wrap gap-6">
         {maintenance && (
