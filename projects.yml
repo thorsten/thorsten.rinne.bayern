@@ -93,6 +93,7 @@ projects:
     category: Energie
     wide: true
     description: Schlanker FHEM-Ersatz in Rust mit LWZ-Modul, REST-API und MQTT für Home Assistant.
+    website: thorsten.github.io/foehn
 
   - repo: thorsten/lwz-cockpit
     title: LWZ Cockpit
