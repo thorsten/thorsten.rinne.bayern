@@ -25,6 +25,8 @@ export function Header() {
           </a>
           <a
             href="https://github.com/thorsten"
+            target="_blank"
+            rel="noopener noreferrer"
             className="ml-2 flex min-h-11 items-center rounded-lg bg-lime px-[18px] font-semibold text-ink no-underline"
           >
             GitHub
@@ -44,8 +46,12 @@ export function Footer({ generatedAt }: { generatedAt: string }) {
           {formatDateTime(generatedAt)}
         </span>
         <span className="flex flex-wrap gap-5">
-          <a href="https://github.com/thorsten">GitHub</a>
-          <a href="https://www.rinne.info">rinne.info</a>
+          <a href="https://github.com/thorsten" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href="https://www.rinne.info" target="_blank" rel="noopener noreferrer">
+            rinne.info
+          </a>
         </span>
       </div>
     </footer>

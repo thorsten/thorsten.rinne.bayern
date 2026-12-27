@@ -36,7 +36,12 @@ export function Operations({ portfolio }: { portfolio: Portfolio }) {
               </div>
               <div className={`${line} pb-0`}>
                 <span className="text-muted">Unterstützt von</span>
-                <a href="https://github.com/thorsten/maintenance-agent" className="font-semibold">
+                <a
+                  href="https://github.com/thorsten/maintenance-agent"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold"
+                >
                   Maintenance Agent
                 </a>
               </div>
@@ -58,7 +63,12 @@ export function Operations({ portfolio }: { portfolio: Portfolio }) {
                 className="flex items-center gap-2.5 border-t border-line py-3"
               >
                 <StatusDot ok={project.status!.ok} />
-                <a href={`https://${project.website}`} className="min-w-0 flex-1 truncate text-ink">
+                <a
+                  href={`https://${project.website}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-w-0 flex-1 truncate text-ink"
+                >
                   {project.website}
                 </a>
                 <span className="font-mono text-[13px] text-muted">

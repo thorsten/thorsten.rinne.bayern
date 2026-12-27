@@ -14,6 +14,8 @@ export function LiveValues({ projects, stand }: { projects: Project[]; stand: st
           <a
             key={project.slug}
             href={project.website ? `https://${project.website}` : project.url}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex flex-col gap-3 rounded-[20px] border border-line bg-card p-6 text-ink no-underline transition-colors hover:border-leaf"
           >
             <span className="font-mono text-xs tracking-[0.08em] text-muted uppercase">

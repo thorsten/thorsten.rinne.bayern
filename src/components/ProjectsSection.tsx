@@ -32,6 +32,8 @@ function Links({ project, plain = false }: { project: Project; plain?: boolean }
     <div className={`flex flex-wrap items-center ${plain ? "gap-x-5" : "gap-2.5"}`}>
       <a
         href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label={`Repository von ${project.name}`}
         className={plain ? "py-3 font-semibold" : `${button} border-line text-ink`}
       >
@@ -40,6 +42,8 @@ function Links({ project, plain = false }: { project: Project; plain?: boolean }
       {project.website && (
         <a
           href={`https://${project.website}`}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label={`Website von ${project.name}`}
           className={plain ? "py-3 font-semibold" : `${button} border-ink bg-ink text-white`}
         >

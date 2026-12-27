@@ -30,6 +30,8 @@ export function Hero({ portfolio }: { portfolio: Portfolio }) {
           </a>
           <a
             href="https://github.com/thorsten"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex min-h-[52px] items-center rounded-[10px] border border-line bg-card px-6 text-base font-semibold text-ink no-underline"
           >
             GitHub-Profil

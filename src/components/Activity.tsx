@@ -18,7 +18,12 @@ export function Activity({ portfolio }: { portfolio: Portfolio }) {
           {commits.map((commit) => (
             <div key={commit.url + commit.date} className={row}>
               <span className={repo}>{commit.repo}</span>
-              <a href={commit.url} className="min-w-0 flex-1 text-ink no-underline hover:underline">
+              <a
+                href={commit.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-w-0 flex-1 text-ink no-underline hover:underline"
+              >
                 {commit.message}
               </a>
               <span className="shrink-0 text-[13px] whitespace-nowrap text-muted">
@@ -35,7 +40,12 @@ export function Activity({ portfolio }: { portfolio: Portfolio }) {
           {pullRequests.map((pull) => (
             <div key={pull.url + pull.number} className={row}>
               <span className={repo}>{pull.repo}</span>
-              <a href={pull.url} className="min-w-0 flex-1 text-ink no-underline hover:underline">
+              <a
+                href={pull.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-w-0 flex-1 text-ink no-underline hover:underline"
+              >
                 {pull.title}{" "}
                 <span className="font-mono text-[13px] text-muted">#{pull.number}</span>
               </a>

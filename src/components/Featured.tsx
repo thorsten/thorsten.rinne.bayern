@@ -48,6 +48,8 @@ export function Featured({ project, now }: { project: Project; now: string }) {
           {project.website && (
             <a
               href={`https://${project.website}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex min-h-12 items-center rounded-[10px] bg-lime px-5 font-semibold text-ink no-underline"
             >
               Website öffnen
@@ -55,6 +57,8 @@ export function Featured({ project, now }: { project: Project; now: string }) {
           )}
           <a
             href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex min-h-12 items-center rounded-[10px] border border-line px-5 font-semibold text-ink no-underline"
           >
             Repository
@@ -70,6 +74,8 @@ export function Featured({ project, now }: { project: Project; now: string }) {
                 <a
                   key={link.repo}
                   href={`https://github.com/${link.repo}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="py-2.5 text-sm font-semibold"
                 >
                   {link.label}
