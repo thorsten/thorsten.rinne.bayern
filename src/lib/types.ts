@@ -6,8 +6,15 @@ export interface EcosystemLink {
 export interface LiveConfig {
   label: string;
   url: string;
+  /** Dot path into the JSON response. */
   path: string;
   unit?: string;
+  /** Multiplier for numbers, e.g. 0.001 to turn kWh into MWh. */
+  scale?: number;
+  /** Decimal places for numbers (default 0). */
+  digits?: number;
+  /** Show the number of entries of the array at `path`. */
+  count?: boolean;
 }
 
 /** One entry of projects.yml. */

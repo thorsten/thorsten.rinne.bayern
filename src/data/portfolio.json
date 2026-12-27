@@ -143,9 +143,9 @@
       "wide": false,
       "ecosystem": [],
       "live": {
-        "label": "PV-Leistung in Schwabmünchen",
-        "value": "0,4",
-        "unit": "MW"
+        "label": "PV-Erzeugung heute in Schwabmünchen",
+        "value": "13,9",
+        "unit": "MWh"
       }
     },
     {
@@ -186,9 +186,9 @@
       "wide": false,
       "ecosystem": [],
       "live": {
-        "label": "Züge heute pünktlich am Bahnhof",
-        "value": "87",
-        "unit": "%"
+        "label": "Durchschnittliche Verspätung am Bahnhof",
+        "value": "2,9",
+        "unit": "Min."
       }
     },
     {
@@ -230,8 +230,8 @@
       "ecosystem": [],
       "live": {
         "label": "Ladepunkte gerade frei",
-        "value": "9",
-        "unit": "von 14"
+        "value": "26",
+        "unit": ""
       }
     },
     {
@@ -269,8 +269,8 @@
       "wide": false,
       "ecosystem": [],
       "live": {
-        "label": "Schranke am Bahnübergang",
-        "value": "offen",
+        "label": "Schließungen der Schranke in den nächsten Stunden",
+        "value": "9",
         "unit": ""
       }
     },

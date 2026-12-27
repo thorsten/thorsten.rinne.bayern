@@ -8,6 +8,7 @@ import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { parse } from "yaml";
 import { languageShares } from "../src/lib/aggregate.ts";
+import { pickLiveValue } from "../src/lib/live.ts";
 import type {
   Commit,
   LiveValue,
@@ -195,14 +196,7 @@ async function liveValue(config: NonNullable<ProjectConfig["live"]>): Promise<Li
   try {
     const response = await fetch(config.url, { signal: AbortSignal.timeout(10_000) });
     if (!response.ok) return null;
-    let value: unknown = await response.json();
-    for (const key of config.path.split(".")) {
-      if (typeof value !== "object" || value === null) return null;
-      value = (value as Record<string, unknown>)[key];
-    }
-    if (typeof value !== "number" && typeof value !== "string") return null;
-    const text = typeof value === "number" ? value.toLocaleString("de-DE") : value;
-    return { label: config.label, value: text, unit: config.unit ?? "" };
+    return pickLiveValue(await response.json(), config);
   } catch {
     return null;
   }

@@ -9,12 +9,14 @@
 # featured:    true für die große Fläche oben (genau ein Projekt).
 # wide:        true für eine doppelt breite Karte.
 # ecosystem:   Zusätzliche Repositories als Linkzeile (nur beim Fokus-Projekt).
-# live:        Ein Live-Wert aus dem Projekt, beim Build per JSON-Abruf gelesen:
-#                live:
-#                  label: PV-Leistung in Schwabmünchen
-#                  url: https://singoldstrom.de/api/current.json
-#                  path: pv.power_mw        # Punkt-Pfad im JSON
-#                  unit: MW
+# live:        Ein Wert aus der JSON-Schnittstelle des Projekts, beim Build gelesen:
+#                label:  Beschriftung
+#                url:    Adresse der Schnittstelle
+#                path:   Punkt-Pfad im JSON, z. B. totals.kwhSoFar
+#                unit:   Einheit hinter dem Wert
+#                scale:  Faktor für Zahlen, z. B. 0.001 für kWh nach MWh
+#                digits: Nachkommastellen (Standard 0)
+#                count:  true zeigt die Anzahl der Einträge der Liste unter path
 #              Ohne live-Einträge entfällt der Abschnitt „Schwabmünchen, gerade jetzt“.
 
 projects:
@@ -42,12 +44,25 @@ projects:
     category: Schwabmünchen
     website: singoldstrom.de
     description: Energie-Dashboard für Schwabmünchen mit PV-Erzeugung und Ladesäulen.
+    live:
+      label: PV-Erzeugung heute in Schwabmünchen
+      url: https://singoldstrom.de/api/generation
+      path: totals.kwhSoFar
+      scale: 0.001
+      digits: 1
+      unit: MWh
 
   - repo: thorsten/singoldtakt.de
     title: Singoldtakt
     category: Schwabmünchen
     website: singoldtakt.de
     description: Pendlerportal zur Zugpünktlichkeit am Bahnhof Schwabmünchen.
+    live:
+      label: Durchschnittliche Verspätung am Bahnhof
+      url: https://singoldtakt.de/api/station/months
+      path: total.avgDelay
+      digits: 1
+      unit: Min.
 
   - repo: thorsten/singoldlive.de
     title: Singoldlive
@@ -55,11 +70,20 @@ projects:
     wide: true
     website: singoldlive.de
     description: Schwabmünchen als 3D-Stadtansicht mit Live-Daten.
+    live:
+      label: Ladepunkte gerade frei
+      url: https://singoldlive.de/api/live
+      path: charging.available
 
   - repo: thorsten/singoldstau.de
     title: Singoldstau
     category: Schwabmünchen
     description: PWA, die vorhersagt, wann die Schranke am Bahnübergang beim Bahnhof unten ist.
+    live:
+      label: Schließungen der Schranke in den nächsten Stunden
+      url: https://singoldstau.de/api/forecast
+      path: closures
+      count: true
 
   - repo: thorsten/foehn
     title: Föhn
