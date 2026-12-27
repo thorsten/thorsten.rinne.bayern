@@ -1,0 +1,38 @@
+# Local development and testing on Node 26.
+#
+#   docker compose up                          # dev server on http://localhost:3000
+#   docker compose run --rm app pnpm check     # oxlint, oxfmt, types and Vitest
+#   docker compose run --rm --service-ports app sh -c "pnpm build && pnpm start"
+#                                              # static export on http://localhost:4173
+
+services:
+  app:
+    build:
+      context: .
+      # Node 25+ no longer ships Corepack, so pnpm is installed with npm.
+      # Keep the version in sync with "packageManager" in package.json.
+      dockerfile_inline: |
+        FROM node:26
+        RUN npm install -g pnpm@12.31.0 \
+         && pnpm config set store-dir /pnpm/store --global
+        WORKDIR /app
+    command: sh -c "pnpm install --frozen-lockfile && pnpm dev"
+    ports:
+      - "3000:3000"
+      - "4173:4173"
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Optional, only needed for `pnpm data`.
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes:
+      - .:/app
+      # Linux builds of the dependencies and the Next.js cache stay in the
+      # container, so they do not collide with a node_modules from the host.
+      - node_modules:/app/node_modules
+      - next:/app/.next
+      - pnpm-store:/pnpm/store
+
+volumes:
+  node_modules:
+  next:
+  pnpm-store:

@@ -32,6 +32,14 @@ pnpm test:e2e          # Playwright against out/
 pnpm test:lighthouse
 ```
 
+With Docker (Node 26), without a local Node installation:
+
+```bash
+docker compose up                          # development server on http://localhost:3000
+docker compose run --rm app pnpm check
+docker compose run --rm --service-ports app sh -c "pnpm build && pnpm start"   # out/ on :4173
+```
+
 Real data locally:
 
 ```bash
