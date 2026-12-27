@@ -1,4 +1,4 @@
-import type { LanguageShare, Portfolio, Project } from "./types.ts";
+import type { CheckState, LanguageShare, Portfolio, Project } from "./types.ts";
 
 export const ALL = "Alle";
 
@@ -87,4 +87,12 @@ export function languageShares(
 
 export function sitesWithStatus(projects: Project[]): Project[] {
   return projects.filter((project) => project.website && project.status);
+}
+
+/** Maps GitHub's statusCheckRollup state to the three states the site shows. */
+export function checkState(state: string | null | undefined): CheckState | null {
+  if (state === "SUCCESS") return "success";
+  if (state === "FAILURE" || state === "ERROR") return "failure";
+  if (state === "PENDING" || state === "EXPECTED") return "pending";
+  return null;
 }

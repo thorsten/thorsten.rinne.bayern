@@ -7,7 +7,7 @@
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { parse } from "yaml";
-import { languageShares } from "../src/lib/aggregate.ts";
+import { checkState, languageShares } from "../src/lib/aggregate.ts";
 import { pickLiveValue } from "../src/lib/live.ts";
 import type {
   Commit,
@@ -67,7 +67,10 @@ const REPOSITORY_QUERY = `
       }
       pullRequests(states: OPEN, first: 5, orderBy: { field: CREATED_AT, direction: DESC }) {
         totalCount
-        nodes { title number url createdAt }
+        nodes {
+          title number url createdAt
+          commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
+        }
       }
       defaultBranchRef {
         target {
@@ -119,7 +122,13 @@ interface RepositoryData {
     languages: { edges: { size: number; node: { name: string; color: string | null } }[] };
     pullRequests: {
       totalCount: number;
-      nodes: { title: string; number: number; url: string; createdAt: string }[];
+      nodes: {
+        title: string;
+        number: number;
+        url: string;
+        createdAt: string;
+        commits: { nodes: { commit: { statusCheckRollup: { state: string } | null } }[] };
+      }[];
     };
     defaultBranchRef: {
       target: {
@@ -303,7 +312,12 @@ async function main(): Promise<void> {
       });
     }
     for (const pull of repository.pullRequests.nodes) {
-      pullRequests.push({ repo: repository.name, ...pull });
+      const { commits: head, ...rest } = pull;
+      pullRequests.push({
+        repo: repository.name,
+        ...rest,
+        checks: checkState(head.nodes[0]?.commit.statusCheckRollup?.state),
+      });
     }
 
     projects.push({

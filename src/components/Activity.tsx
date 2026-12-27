@@ -1,10 +1,28 @@
 import { age, relativeTime } from "@/lib/format";
-import type { Portfolio } from "@/lib/types";
+import type { CheckState, Portfolio } from "@/lib/types";
 import { Eyebrow, SectionTitle } from "./ui";
 
 const panel = "min-w-0 flex-[1_1_420px] rounded-[20px] border border-line bg-card p-7";
 const row = "flex items-baseline gap-3.5 border-t border-line py-3";
 const repo = "w-32 shrink-0 truncate font-mono text-[13px] text-leaf";
+
+const checks: Record<CheckState, { color: string; label: string }> = {
+  success: { color: "bg-ok", label: "Checks erfolgreich" },
+  failure: { color: "bg-red-600", label: "Checks fehlgeschlagen" },
+  pending: { color: "bg-amber-500", label: "Checks laufen" },
+};
+
+function CheckDot({ state }: { state?: CheckState | null }) {
+  const check = state ? checks[state] : { color: "bg-skel", label: "Keine Checks" };
+  return (
+    <span
+      role="img"
+      aria-label={check.label}
+      title={check.label}
+      className={`inline-block size-2 shrink-0 self-center rounded-full ${check.color}`}
+    />
+  );
+}
 
 export function Activity({ portfolio }: { portfolio: Portfolio }) {
   const { commits, pullRequests, generatedAt } = portfolio;
@@ -39,6 +57,7 @@ export function Activity({ portfolio }: { portfolio: Portfolio }) {
           )}
           {pullRequests.map((pull) => (
             <div key={pull.url + pull.number} className={row}>
+              <CheckDot state={pull.checks} />
               <span className={repo}>{pull.repo}</span>
               <a
                 href={pull.url}

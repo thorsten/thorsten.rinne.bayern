@@ -749,35 +749,40 @@
       "title": "build(deps): bump symfony/http-foundation",
       "number": 3712,
       "url": "https://github.com/thorsten/phpMyFAQ/pulls",
-      "createdAt": "2026-12-26T09:00:00.000Z"
+      "createdAt": "2026-12-26T09:00:00.000Z",
+      "checks": "success"
     },
     {
       "repo": "Voltopia",
       "title": "build(deps-dev): bump vite",
       "number": 41,
       "url": "https://github.com/thorsten/Voltopia/pulls",
-      "createdAt": "2026-12-25T13:00:00.000Z"
+      "createdAt": "2026-12-25T13:00:00.000Z",
+      "checks": "failure"
     },
     {
       "repo": "phpMyFAQ",
       "title": "Übersetzung Ukrainisch aktualisiert",
       "number": 3708,
       "url": "https://github.com/thorsten/phpMyFAQ/pulls",
-      "createdAt": "2026-12-24T12:00:00.000Z"
+      "createdAt": "2026-12-24T12:00:00.000Z",
+      "checks": "success"
     },
     {
       "repo": "singoldlive.de",
       "title": "feat: Tag-Nacht-Beleuchtung",
       "number": 23,
       "url": "https://github.com/thorsten/singoldlive.de/pulls",
-      "createdAt": "2026-12-23T11:00:00.000Z"
+      "createdAt": "2026-12-23T11:00:00.000Z",
+      "checks": "pending"
     },
     {
       "repo": "Kelpie",
       "title": "Tastaturkürzel für Space-Wechsel",
       "number": 9,
       "url": "https://github.com/thorsten/Kelpie/pulls",
-      "createdAt": "2026-12-21T09:00:00.000Z"
+      "createdAt": "2026-12-21T09:00:00.000Z",
+      "checks": "success"
     }
   ],
   "maintenance": {

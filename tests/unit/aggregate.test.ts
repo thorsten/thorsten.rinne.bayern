@@ -1,6 +1,7 @@
 import {
   ALL,
   barHeights,
+  checkState,
   categories,
   featuredProject,
   filterByCategory,
@@ -87,5 +88,20 @@ describe("languageShares", () => {
 
   it("returns nothing without data", () => {
     expect(languageShares({})).toEqual([]);
+  });
+});
+
+describe("checkState", () => {
+  it("maps GitHub's rollup states", () => {
+    expect(checkState("SUCCESS")).toBe("success");
+    expect(checkState("FAILURE")).toBe("failure");
+    expect(checkState("ERROR")).toBe("failure");
+    expect(checkState("PENDING")).toBe("pending");
+    expect(checkState("EXPECTED")).toBe("pending");
+  });
+
+  it("returns null without checks", () => {
+    expect(checkState(null)).toBeNull();
+    expect(checkState(undefined)).toBeNull();
   });
 });

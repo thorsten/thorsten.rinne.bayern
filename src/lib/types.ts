@@ -73,12 +73,17 @@ export interface Commit {
   url: string;
 }
 
+/** Combined result of the checks on a pull request's latest commit. */
+export type CheckState = "success" | "failure" | "pending";
+
 export interface PullRequest {
   repo: string;
   title: string;
   number: number;
   url: string;
   createdAt: string;
+  /** null when the pull request has no checks. */
+  checks?: CheckState | null;
 }
 
 export interface Maintenance {
