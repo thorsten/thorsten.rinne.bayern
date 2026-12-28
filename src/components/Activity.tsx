@@ -1,31 +1,15 @@
+import { latestReleases } from "@/lib/aggregate";
 import { age, relativeTime } from "@/lib/format";
-import type { CheckState, Portfolio } from "@/lib/types";
-import { Eyebrow, SectionTitle } from "./ui";
+import type { Portfolio } from "@/lib/types";
+import { CheckDot, Eyebrow, SectionTitle } from "./ui";
 
 const panel = "min-w-0 flex-[1_1_420px] rounded-[20px] border border-line bg-card p-7";
 const row = "flex items-baseline gap-3.5 border-t border-line py-3";
 const repo = "w-32 shrink-0 truncate font-mono text-[13px] text-leaf";
 
-const checks: Record<CheckState, { color: string; label: string }> = {
-  success: { color: "bg-ok", label: "Checks erfolgreich" },
-  failure: { color: "bg-red-600", label: "Checks fehlgeschlagen" },
-  pending: { color: "bg-amber-500", label: "Checks laufen" },
-};
-
-function CheckDot({ state }: { state?: CheckState | null }) {
-  const check = state ? checks[state] : { color: "bg-skel", label: "Keine Checks" };
-  return (
-    <span
-      role="img"
-      aria-label={check.label}
-      title={check.label}
-      className={`inline-block size-2 shrink-0 self-center rounded-full ${check.color}`}
-    />
-  );
-}
-
 export function Activity({ portfolio }: { portfolio: Portfolio }) {
   const { commits, pullRequests, generatedAt } = portfolio;
+  const releases = latestReleases(portfolio.projects);
   return (
     <section id="aktivitaet" aria-labelledby="aktivitaet-titel" className="mt-24 scroll-mt-6">
       <Eyebrow>Aus GitHub</Eyebrow>
@@ -74,6 +58,27 @@ export function Activity({ portfolio }: { portfolio: Portfolio }) {
             </div>
           ))}
         </div>
+        {releases.length > 0 && (
+          <div className={panel}>
+            <h3 className="mb-3 font-display text-xl font-bold">Neueste Releases</h3>
+            {releases.map((release) => (
+              <div key={release.url} className={row}>
+                <span className={repo}>{release.project}</span>
+                <a
+                  href={release.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-w-0 flex-1 font-mono text-sm text-ink no-underline hover:underline"
+                >
+                  {release.tag}
+                </a>
+                <span className="shrink-0 text-[13px] whitespace-nowrap text-muted">
+                  {relativeTime(release.publishedAt, generatedAt)}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

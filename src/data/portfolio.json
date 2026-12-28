@@ -17,6 +17,12 @@
       "openPullRequests": 6,
       "commits30": 84,
       "lastCommit": "2026-12-27T13:00:00.000Z",
+      "checks": "success",
+      "release": {
+        "tag": "4.1.2",
+        "url": "https://github.com/thorsten/phpMyFAQ/releases/tag/4.1.2",
+        "publishedAt": "2026-12-20T10:00:00.000Z"
+      },
       "weekly": [
         18,
         9,
@@ -81,6 +87,12 @@
       "openPullRequests": 1,
       "commits30": 22,
       "lastCommit": "2026-12-24T15:00:00.000Z",
+      "checks": "success",
+      "release": {
+        "tag": "v0.9.0",
+        "url": "https://github.com/thorsten/Voltopia/releases/tag/v0.9.0",
+        "publishedAt": "2026-12-23T18:00:00.000Z"
+      },
       "weekly": [
         8,
         1,
@@ -120,6 +132,8 @@
       "openPullRequests": 0,
       "commits30": 31,
       "lastCommit": "2026-12-21T15:00:00.000Z",
+      "checks": "success",
+      "release": null,
       "weekly": [
         3,
         10,
@@ -163,6 +177,8 @@
       "openPullRequests": 0,
       "commits30": 27,
       "lastCommit": "2026-12-22T15:00:00.000Z",
+      "checks": "success",
+      "release": null,
       "weekly": [
         1,
         4,
@@ -206,6 +222,8 @@
       "openPullRequests": 1,
       "commits30": 46,
       "lastCommit": "2026-12-27T10:00:00.000Z",
+      "checks": "pending",
+      "release": null,
       "weekly": [
         10,
         7,
@@ -249,6 +267,8 @@
       "openPullRequests": 0,
       "commits30": 19,
       "lastCommit": "2026-12-23T15:00:00.000Z",
+      "checks": "success",
+      "release": null,
       "weekly": [
         5,
         4,
@@ -289,6 +309,12 @@
       "openPullRequests": 0,
       "commits30": 38,
       "lastCommit": "2026-12-26T13:00:00.000Z",
+      "checks": "failure",
+      "release": {
+        "tag": "v1.2.0",
+        "url": "https://github.com/thorsten/foehn/releases/tag/v1.2.0",
+        "publishedAt": "2026-12-26T12:00:00.000Z"
+      },
       "weekly": [
         13,
         4,
@@ -325,6 +351,12 @@
       "openPullRequests": 1,
       "commits30": 24,
       "lastCommit": "2026-12-26T11:00:00.000Z",
+      "checks": "success",
+      "release": {
+        "tag": "v2.0.1",
+        "url": "https://github.com/thorsten/lwz-cockpit/releases/tag/v2.0.1",
+        "publishedAt": "2026-12-10T09:00:00.000Z"
+      },
       "weekly": [
         7,
         4,
@@ -361,6 +393,12 @@
       "openPullRequests": 1,
       "commits30": 12,
       "lastCommit": "2026-12-19T15:00:00.000Z",
+      "checks": "success",
+      "release": {
+        "tag": "v0.4.0",
+        "url": "https://github.com/thorsten/Kelpie/releases/tag/v0.4.0",
+        "publishedAt": "2026-11-30T16:00:00.000Z"
+      },
       "weekly": [
         3,
         2,
@@ -397,6 +435,8 @@
       "openPullRequests": 0,
       "commits30": 9,
       "lastCommit": "2026-12-15T15:00:00.000Z",
+      "checks": "success",
+      "release": null,
       "weekly": [
         2,
         3,
@@ -433,6 +473,8 @@
       "openPullRequests": 0,
       "commits30": 7,
       "lastCommit": "2026-12-18T15:00:00.000Z",
+      "checks": "success",
+      "release": null,
       "weekly": [
         3,
         3,
@@ -469,6 +511,12 @@
       "openPullRequests": 1,
       "commits30": 14,
       "lastCommit": "2026-12-25T15:00:00.000Z",
+      "checks": "success",
+      "release": {
+        "tag": "v1.0.0",
+        "url": "https://github.com/thorsten/maintenance-agent/releases/tag/v1.0.0",
+        "publishedAt": "2026-12-25T14:00:00.000Z"
+      },
       "weekly": [
         2,
         2,
@@ -505,6 +553,8 @@
       "openPullRequests": 0,
       "commits30": 3,
       "lastCommit": "2026-11-22T15:00:00.000Z",
+      "checks": null,
+      "release": null,
       "weekly": [
         1,
         1,

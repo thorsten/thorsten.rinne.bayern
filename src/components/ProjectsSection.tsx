@@ -4,12 +4,29 @@ import { ALL, categories, filterByCategory, groupByCategory } from "@/lib/aggreg
 import { relativeTime } from "@/lib/format";
 import type { Project } from "@/lib/types";
 import { useState } from "react";
-import { BrowserFrame, Eyebrow, LanguageDot, Sparkline, StatusDot } from "./ui";
+import {
+  BrowserFrame,
+  CheckDot,
+  Eyebrow,
+  LanguageDot,
+  ReleaseLink,
+  Sparkline,
+  StatusDot,
+} from "./ui";
 
 type View = "cards" | "list";
 
 const pill =
   "min-h-11 cursor-pointer rounded-full border px-[18px] text-sm font-medium transition-colors aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white";
+
+function LastCommit({ project, now }: { project: Project; now: string }) {
+  return (
+    <span className="flex items-center gap-1.5">
+      <CheckDot state={project.checks} prefix={`CI ${project.name}`} />
+      {relativeTime(project.lastCommit, now)}
+    </span>
+  );
+}
 
 function Meta({ project }: { project: Project }) {
   return (
@@ -21,6 +38,7 @@ function Meta({ project }: { project: Project }) {
         </span>
       )}
       {project.license && <span className="font-mono text-xs">{project.license}</span>}
+      {project.release && <ReleaseLink project={project} />}
     </div>
   );
 }
@@ -105,8 +123,8 @@ function Card({ project, now }: { project: Project; now: string }) {
             label={`Commit-Verlauf von ${project.name} über 12 Wochen`}
           />
         </div>
-        <div className="text-[13px] text-muted">
-          Letzter Commit {relativeTime(project.lastCommit, now)}
+        <div className="flex items-center gap-1.5 text-[13px] text-muted">
+          Letzter Commit <LastCommit project={project} now={now} />
         </div>
         <Links project={project} />
       </div>
@@ -143,7 +161,7 @@ function Row({ project, now }: { project: Project; now: string }) {
         </div>
       </dl>
       <div className="w-[110px] text-[13px] text-muted">
-        {relativeTime(project.lastCommit, now)}
+        <LastCommit project={project} now={now} />
       </div>
       <div className="w-[170px]">
         <Links project={project} plain />

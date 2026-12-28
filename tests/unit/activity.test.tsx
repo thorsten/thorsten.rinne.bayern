@@ -31,4 +31,19 @@ describe("Activity", () => {
     expect(screen.getByRole("img", { name: "Checks laufen" })).toHaveClass("bg-amber-500");
     expect(screen.getAllByRole("img", { name: "Keine Checks" })).toHaveLength(2);
   });
+
+  it("lists the newest releases", () => {
+    render(<Activity portfolio={portfolio} />);
+    expect(screen.getByRole("heading", { name: "Neueste Releases" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "4.1.2" })).toHaveAttribute(
+      "href",
+      "https://github.com/thorsten/phpMyFAQ/releases/tag/4.1.2",
+    );
+  });
+
+  it("hides the release panel without releases", () => {
+    const projects = portfolio.projects.map((project) => ({ ...project, release: null }));
+    render(<Activity portfolio={{ ...portfolio, projects }} />);
+    expect(screen.queryByRole("heading", { name: "Neueste Releases" })).not.toBeInTheDocument();
+  });
 });

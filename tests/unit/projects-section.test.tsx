@@ -53,4 +53,16 @@ describe("ProjectsSection", () => {
     );
     expect(screen.queryByRole("link", { name: "Website von Föhn" })).not.toBeInTheDocument();
   });
+
+  it("shows the latest release and the CI state of the default branch", () => {
+    renderSection();
+    expect(screen.getByRole("link", { name: "Release v0.9.0 von Voltopia" })).toHaveAttribute(
+      "href",
+      "https://github.com/thorsten/Voltopia/releases/tag/v0.9.0",
+    );
+    expect(screen.getByRole("img", { name: "CI Föhn: Checks fehlgeschlagen" })).toHaveClass(
+      "bg-red-600",
+    );
+    expect(screen.queryByRole("link", { name: /^Release .* von Imposter$/ })).toBeNull();
+  });
 });

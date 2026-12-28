@@ -10,6 +10,7 @@ import {
   heatLevels,
   kpis,
   languageShares,
+  latestReleases,
   sitesWithStatus,
 } from "@/lib/aggregate";
 import data from "@/data/portfolio.json";
@@ -103,5 +104,20 @@ describe("checkState", () => {
   it("returns null without checks", () => {
     expect(checkState(null)).toBeNull();
     expect(checkState(undefined)).toBeNull();
+  });
+});
+
+describe("latestReleases", () => {
+  it("lists the newest release per project, newest first", () => {
+    const releases = latestReleases(portfolio.projects, 3);
+    expect(releases.map((release) => `${release.project} ${release.tag}`)).toEqual([
+      "Föhn v1.2.0",
+      "Maintenance Agent v1.0.0",
+      "Voltopia v0.9.0",
+    ]);
+  });
+
+  it("skips projects without a release", () => {
+    expect(latestReleases(portfolio.projects, 100)).toHaveLength(6);
   });
 });

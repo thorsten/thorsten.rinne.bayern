@@ -1,5 +1,6 @@
 import { asset } from "@/lib/format";
 import { barHeights } from "@/lib/aggregate";
+import type { CheckState, Project } from "@/lib/types";
 import type { ReactNode } from "react";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
@@ -25,6 +26,41 @@ export function StatusDot({ ok = true }: { ok?: boolean }) {
       aria-hidden="true"
       className={`inline-block size-2 shrink-0 rounded-full ${ok ? "bg-ok" : "bg-red-600"}`}
     />
+  );
+}
+
+const checks: Record<CheckState, { color: string; label: string }> = {
+  success: { color: "bg-ok", label: "Checks erfolgreich" },
+  failure: { color: "bg-red-600", label: "Checks fehlgeschlagen" },
+  pending: { color: "bg-amber-500", label: "Checks laufen" },
+};
+
+/** Coloured dot for a check state; `prefix` lets one page tell several dots apart. */
+export function CheckDot({ state, prefix = "" }: { state?: CheckState | null; prefix?: string }) {
+  const check = state ? checks[state] : { color: "bg-skel", label: "Keine Checks" };
+  const label = prefix ? `${prefix}: ${check.label}` : check.label;
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      title={label}
+      className={`inline-block size-2 shrink-0 self-center rounded-full ${check.color}`}
+    />
+  );
+}
+
+export function ReleaseLink({ project }: { project: Project }) {
+  const release = project.release!;
+  return (
+    <a
+      href={release.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Release ${release.tag} von ${project.name}`}
+      className="font-mono text-xs text-ink no-underline hover:underline"
+    >
+      {release.tag}
+    </a>
   );
 }
 

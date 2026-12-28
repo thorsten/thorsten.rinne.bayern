@@ -41,6 +41,12 @@ export interface LiveValue {
   unit: string;
 }
 
+export interface Release {
+  tag: string;
+  url: string;
+  publishedAt: string;
+}
+
 export interface Project {
   slug: string;
   repo: string;
@@ -56,6 +62,10 @@ export interface Project {
   openPullRequests: number;
   commits30: number;
   lastCommit: string | null;
+  /** Combined checks of the latest commit on the default branch; null without checks. */
+  checks: CheckState | null;
+  /** Latest published release; null when the repository has none. */
+  release: Release | null;
   /** Commits per week for the last 12 weeks, oldest first. */
   weekly: number[];
   screenshot: string | null;

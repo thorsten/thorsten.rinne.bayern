@@ -17,6 +17,7 @@ import type {
   Project,
   ProjectConfig,
   PullRequest,
+  Release,
   SiteStatus,
 } from "../src/lib/types.ts";
 
@@ -60,6 +61,7 @@ const REPOSITORY_QUERY = `
       homepageUrl
       isPrivate
       forkCount
+      latestRelease { tagName url publishedAt }
       licenseInfo { spdxId }
       primaryLanguage { name color }
       languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
@@ -75,6 +77,7 @@ const REPOSITORY_QUERY = `
       defaultBranchRef {
         target {
           ... on Commit {
+            statusCheckRollup { state }
             recent: history(first: 5) { nodes { messageHeadline committedDate url } }
             month: history(since: $since30) { totalCount }
           }
@@ -117,6 +120,7 @@ interface RepositoryData {
     homepageUrl: string | null;
     isPrivate: boolean;
     forkCount: number;
+    latestRelease: LatestRelease | null;
     licenseInfo: { spdxId: string | null } | null;
     primaryLanguage: { name: string; color: string | null } | null;
     languages: { edges: { size: number; node: { name: string; color: string | null } }[] };
@@ -132,6 +136,7 @@ interface RepositoryData {
     };
     defaultBranchRef: {
       target: {
+        statusCheckRollup?: { state: string } | null;
         recent?: { nodes: { messageHeadline: string; committedDate: string; url: string }[] };
         month?: { totalCount: number };
       } | null;
@@ -155,6 +160,18 @@ interface HistoryData {
 interface SearchData {
   merged: { issueCount: number; nodes: { mergedAt?: string }[] };
   open: { issueCount: number };
+}
+
+interface LatestRelease {
+  tagName: string;
+  url: string;
+  publishedAt: string | null;
+}
+
+// Drafts have no publishedAt and are not shown.
+function release(latest: LatestRelease | null): Release | null {
+  if (!latest?.publishedAt) return null;
+  return { tag: latest.tagName, url: latest.url, publishedAt: latest.publishedAt };
 }
 
 function slugify(repo: string): string {
@@ -360,6 +377,8 @@ async function main(): Promise<void> {
       openPullRequests: repository.pullRequests.totalCount,
       commits30: target?.month?.totalCount ?? 0,
       lastCommit: target?.recent?.nodes[0]?.committedDate ?? null,
+      checks: checkState(target?.statusCheckRollup?.state),
+      release: release(repository.latestRelease),
       weekly,
       screenshot: screenshotFor(slug),
       status: website ? await siteStatus(website) : null,

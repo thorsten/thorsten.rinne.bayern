@@ -1,4 +1,4 @@
-import type { CheckState, LanguageShare, Portfolio, Project } from "./types.ts";
+import type { CheckState, LanguageShare, Portfolio, Project, Release } from "./types.ts";
 
 export const ALL = "Alle";
 
@@ -95,4 +95,12 @@ export function checkState(state: string | null | undefined): CheckState | null 
   if (state === "FAILURE" || state === "ERROR") return "failure";
   if (state === "PENDING" || state === "EXPECTED") return "pending";
   return null;
+}
+
+/** The newest release of each project, newest first. */
+export function latestReleases(projects: Project[], limit = 5): (Release & { project: string })[] {
+  return projects
+    .flatMap((project) => (project.release ? [{ ...project.release, project: project.name }] : []))
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, limit);
 }

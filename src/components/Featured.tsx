@@ -1,6 +1,6 @@
 import { formatNumber, relativeTime } from "@/lib/format";
 import type { Project } from "@/lib/types";
-import { BrowserFrame, LanguageDot } from "./ui";
+import { BrowserFrame, CheckDot, LanguageDot, ReleaseLink } from "./ui";
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
@@ -42,7 +42,12 @@ export function Featured({ project, now }: { project: Project; now: string }) {
               {project.license}
             </span>
           )}
-          <span>Letzter Commit {relativeTime(project.lastCommit, now)}</span>
+          {project.release && <ReleaseLink project={project} />}
+          <span className="flex items-center gap-1.5">
+            Letzter Commit
+            <CheckDot state={project.checks} prefix={`CI ${project.name}`} />
+            {relativeTime(project.lastCommit, now)}
+          </span>
         </div>
         <div className="mt-2 flex flex-wrap gap-3">
           {project.website && (
