@@ -62,6 +62,15 @@ const REPOSITORY_QUERY = `
       isPrivate
       forkCount
       latestRelease { tagName url publishedAt }
+      refs(refPrefix: "refs/tags/", first: 1, orderBy: { field: TAG_COMMIT_DATE, direction: DESC }) {
+        nodes {
+          name
+          target {
+            ... on Commit { committedDate }
+            ... on Tag { tagger { date } target { ... on Commit { committedDate } } }
+          }
+        }
+      }
       licenseInfo { spdxId }
       primaryLanguage { name color }
       languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
@@ -121,6 +130,7 @@ interface RepositoryData {
     isPrivate: boolean;
     forkCount: number;
     latestRelease: LatestRelease | null;
+    refs: { nodes: LatestTag[] } | null;
     licenseInfo: { spdxId: string | null } | null;
     primaryLanguage: { name: string; color: string | null } | null;
     languages: { edges: { size: number; node: { name: string; color: string | null } }[] };
@@ -168,10 +178,34 @@ interface LatestRelease {
   publishedAt: string | null;
 }
 
-// Drafts have no publishedAt and are not shown.
-function release(latest: LatestRelease | null): Release | null {
-  if (!latest?.publishedAt) return null;
-  return { tag: latest.tagName, url: latest.url, publishedAt: latest.publishedAt };
+interface LatestTag {
+  name: string;
+  target: {
+    committedDate?: string;
+    tagger?: { date: string | null } | null;
+    target?: { committedDate?: string };
+  };
+}
+
+// Drafts have no publishedAt and are not shown. Repositories that only push
+// tags without GitHub releases fall back to their newest tag.
+function release(
+  latest: LatestRelease | null,
+  tag: LatestTag | undefined,
+  repoUrl: string,
+): Release | null {
+  if (latest?.publishedAt) {
+    return { tag: latest.tagName, url: latest.url, publishedAt: latest.publishedAt };
+  }
+  if (!tag) return null;
+  const date =
+    tag.target.tagger?.date ?? tag.target.committedDate ?? tag.target.target?.committedDate;
+  if (!date) return null;
+  return {
+    tag: tag.name,
+    url: `${repoUrl}/releases/tag/${encodeURIComponent(tag.name)}`,
+    publishedAt: new Date(date).toISOString(),
+  };
 }
 
 function slugify(repo: string): string {
@@ -378,7 +412,7 @@ async function main(): Promise<void> {
       commits30: target?.month?.totalCount ?? 0,
       lastCommit: target?.recent?.nodes[0]?.committedDate ?? null,
       checks: checkState(target?.statusCheckRollup?.state),
-      release: release(repository.latestRelease),
+      release: release(repository.latestRelease, repository.refs?.nodes[0], repository.url),
       weekly,
       screenshot: screenshotFor(slug),
       status: website ? await siteStatus(website) : null,
