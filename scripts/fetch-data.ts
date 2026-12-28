@@ -189,6 +189,7 @@ async function commitDates(owner: string, name: string, since: string): Promise<
 
 const STATUS_ATTEMPTS = 3;
 const STATUS_TIMEOUT = 15_000;
+const LATE_RETRY_DELAY = 60_000;
 // The server answered but refuses automated clients (bot protection, rate
 // limit). The site itself is up, so it counts as reachable.
 const REFUSED_BUT_UP = new Set([401, 403, 429]);
@@ -371,6 +372,15 @@ async function main(): Promise<void> {
   }
 
   if (projects.length === 0) throw new Error("Kein einziges Repository konnte gelesen werden.");
+
+  // Shared hosters block an IP for a while after a burst of connections
+  // (screenshots plus status checks). Give failed sites one late second try.
+  const failed = projects.filter((project) => project.website && project.status?.ok === false);
+  if (failed.length > 0) {
+    console.log(`${failed.length} Website(s) nicht erreichbar, neuer Versuch in 60 s.`);
+    await new Promise((resolve) => setTimeout(resolve, LATE_RETRY_DELAY));
+    for (const project of failed) project.status = await siteStatus(project.website!);
+  }
 
   const portfolio: Portfolio = {
     sample: false,
