@@ -187,18 +187,42 @@ async function commitDates(owner: string, name: string, since: string): Promise<
   return dates;
 }
 
+const STATUS_ATTEMPTS = 3;
+const STATUS_TIMEOUT = 15_000;
+// The server answered but refuses automated clients (bot protection, rate
+// limit). The site itself is up, so it counts as reachable.
+const REFUSED_BUT_UP = new Set([401, 403, 429]);
+
 async function siteStatus(website: string): Promise<SiteStatus> {
-  const started = performance.now();
-  try {
-    const response = await fetch(`https://${website}`, {
-      redirect: "follow",
-      signal: AbortSignal.timeout(10_000),
-      headers: { "user-agent": "thorsten.rinne.bayern status check" },
-    });
-    return { ok: response.ok, ms: Math.round(performance.now() - started) };
-  } catch {
-    return { ok: false, ms: null };
+  let reason = "";
+  for (let attempt = 1; attempt <= STATUS_ATTEMPTS; attempt++) {
+    const started = performance.now();
+    try {
+      const response = await fetch(`https://${website}`, {
+        redirect: "follow",
+        signal: AbortSignal.timeout(STATUS_TIMEOUT),
+        headers: {
+          "user-agent": "Mozilla/5.0 (compatible; thorsten.rinne.bayern status check)",
+          accept: "text/html,application/xhtml+xml,*/*;q=0.8",
+        },
+      });
+      const ms = Math.round(performance.now() - started);
+      // Release the connection; an unread body keeps the socket busy.
+      await response.body?.cancel().catch(() => {});
+      if (response.ok || REFUSED_BUT_UP.has(response.status)) {
+        if (!response.ok) console.warn(`${website}: HTTP ${response.status}, gilt als erreichbar`);
+        return { ok: true, ms };
+      }
+      reason = `HTTP ${response.status}`;
+      if (response.status < 500) break;
+    } catch (error) {
+      const cause = (error as Error & { cause?: Error }).cause;
+      reason = cause?.message ?? (error as Error).message;
+    }
+    if (attempt < STATUS_ATTEMPTS) await new Promise((resolve) => setTimeout(resolve, 2_000));
   }
+  console.warn(`${website}: nicht erreichbar (${reason})`);
+  return { ok: false, ms: null };
 }
 
 async function liveValue(config: NonNullable<ProjectConfig["live"]>): Promise<LiveValue | null> {
