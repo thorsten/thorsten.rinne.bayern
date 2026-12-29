@@ -99,6 +99,7 @@ projects:
     title: LWZ Cockpit
     category: Energie
     description: Web-App für die Stiebel Eltron LWZ 304 Trend als Ersatz für die Servicewelt-Oberfläche.
+    website: thorsten.github.io/lwz-cockpit
 
   - repo: thorsten/Kelpie
     category: Apps & Tools
