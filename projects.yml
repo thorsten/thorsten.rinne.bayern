@@ -42,7 +42,7 @@ projects:
     description: "Low-Poly-Städtebauspiel: Erneuerbare und Speicher gegen die Last einer wachsenden Stadt ausbalancieren."
 
   - repo: thorsten/singoldstrom.de
-    title: Singoldstrom
+    title: SingoldStrom
     category: Schwabmünchen
     website: singoldstrom.de
     description: Energie-Dashboard für Schwabmünchen mit PV-Erzeugung und Ladesäulen.
@@ -55,7 +55,7 @@ projects:
       unit: MWh
 
   - repo: thorsten/singoldtakt.de
-    title: Singoldtakt
+    title: SingoldTakt
     category: Schwabmünchen
     website: singoldtakt.de
     description: Pendlerportal zur Zugpünktlichkeit am Bahnhof Schwabmünchen.
@@ -67,7 +67,7 @@ projects:
       unit: Min.
 
   - repo: thorsten/singoldlive.de
-    title: Singoldlive
+    title: SingoldLive
     category: Schwabmünchen
     wide: true
     website: singoldlive.de
@@ -78,7 +78,7 @@ projects:
       path: charging.available
 
   - repo: thorsten/singoldstau.de
-    title: Singoldstau
+    title: SingoldStau
     category: Schwabmünchen
     description: PWA, die vorhersagt, wann die Schranke am Bahnübergang beim Bahnhof unten ist.
     website: singoldstau.de
